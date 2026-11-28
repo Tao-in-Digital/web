@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Tao in Digital Landing Page Wireframe</title>
+	<style>
+		:root {
+			font-family: system-ui, sans-serif;
+			color: #123249;
+			background: #f8fcfd;
+			--line: #78a3b1;
+			--blue: #0059a0;
+			--teal-tint: #edf7f5;
+		}
+
+		* { box-sizing: border-box; }
+		body { margin: 0; line-height: 1.5; }
+		.wrap { width: min(72rem, calc(100% - 2rem)); margin-inline: auto; }
+		header, footer { padding-block: 1rem; }
+		header { border-bottom: 1px solid var(--line); }
+		footer { border-top: 1px solid var(--line); }
+		.header-row, .identity, nav { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+		.header-row { justify-content: space-between; }
+		.identity { flex: 1 1 15rem; }
+		a { color: var(--blue); text-underline-offset: .2em; }
+		a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+		nav a { padding: .35rem .6rem; }
+		h1, h2 { margin: 0; font-size: 1rem; }
+
+		.box {
+			display: grid;
+			place-items: center;
+			min-height: 2.75rem;
+			padding: .5rem .75rem;
+			border: 1px dashed var(--line);
+			background: #fff;
+			text-align: center;
+		}
+
+		.name { min-width: 9rem; }
+		.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+		.band { padding-block: clamp(1.5rem, 5vw, 4rem); }
+		.stack { display: grid; align-content: start; gap: .75rem; }
+		.copy { min-height: 7rem; }
+		.logo-panel {
+			min-height: 16rem;
+			background: linear-gradient(135deg, #e5f2df, #dcf1ef, #dcecf7);
+		}
+
+		.control {
+			justify-self: start;
+			border-color: var(--blue);
+			color: var(--blue);
+			background: #eaf4fc;
+		}
+
+		.approach { background: var(--teal-tint); }
+		.approach .grid { grid-template-columns: 1fr 2fr; }
+		.approach ul { margin: 0; padding: 0; list-style: none; }
+
+		@media (max-width: 42rem) {
+			.grid, .approach .grid { grid-template-columns: 1fr; }
+			.logo-panel { min-height: 10rem; }
+		}
+	</style>
+</head>
+<body>
+	<header id="top">
+		<div class="wrap header-row">
+			<div class="identity">
+				<span class="box">Logo</span>
+				<span class="box name">English and Chinese names</span>
+			</div>
+			<nav aria-label="Wireframe sections">
+				<a href="#approach">Approach</a>
+				<a href="#contact">Get in touch</a>
+				<a href="#subscribe">Subscribe</a>
+			</nav>
+		</div>
+	</header>
+
+	<main>
+		<section class="wrap grid band" aria-labelledby="mission">
+			<div class="stack">
+				<h1 id="mission" class="box">Mission headline</h1>
+				<div class="box copy">Mission statement</div>
+				<div class="box">Individual empowerment</div>
+				<div class="box control">Explore approach button</div>
+			</div>
+			<div class="box logo-panel">Logo feature</div>
+		</section>
+
+		<section id="approach" class="approach band" aria-labelledby="approach-title">
+			<div class="wrap grid">
+				<h2 id="approach-title" class="box">Approach heading</h2>
+				<ul class="stack">
+					<li class="box">Accessible traditional knowledge</li>
+					<li class="box">Self-cultivation and community</li>
+					<li class="box">Learner and teacher connections</li>
+					<li class="box">Online and physical spaces for learning, sharing, and practice</li>
+					<li class="box">Professional and practitioner training</li>
+				</ul>
+			</div>
+		</section>
+
+		<div class="wrap grid band">
+			<section id="contact" class="stack" aria-labelledby="contact-title">
+				<h2 id="contact-title" class="box">Get in touch heading</h2>
+				<div class="box">Contact email</div>
+				<div class="box">Mailing address</div>
+			</section>
+			<section id="subscribe" class="stack" aria-labelledby="subscribe-title">
+				<h2 id="subscribe-title" class="box">Subscribe heading</h2>
+				<div class="box">Subscription description</div>
+				<div class="box control">Subscribe button</div>
+			</section>
+		</div>
+	</main>
+
+	<footer>
+		<div class="wrap header-row">
+			<div class="box">Copyright notice</div>
+			<a href="#top">Back to top</a>
+		</div>
+	</footer>
+</body>
+</html>
