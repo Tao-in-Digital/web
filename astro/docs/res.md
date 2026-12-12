@@ -5,3 +5,4 @@ https://github.com/Tao-in-Digital/web/
 https://vercel.com/
 info@taoin.digital
 https://web-8opu.vercel.app/
+https://www.taoin.digital/
