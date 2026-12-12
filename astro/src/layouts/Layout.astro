@@ -1,0 +1,95 @@
+---
+import { Image } from 'astro:assets';
+import brandMark from '../assets/tao-in-digital-mark.webp';
+
+interface Props {
+	title?: string;
+}
+
+const { title } = Astro.props;
+const links = [
+	['/', 'Home'],
+	['/approach/', 'Approach'],
+	['/contact/', 'Contact'],
+];
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="Tao in Digital helps people reconnect with their cultural roots and use traditions for body and mind to live healthier, happier lives." />
+		<title>{title ? `${title} | Tao in Digital` : "Tao in Digital | 易初始数"}</title>
+	</head>
+	<body>
+		<header class="site-header">
+			<div class="wrap header-inner">
+				<a class="brand" href="/">
+					<Image class="brand-mark" src={brandMark} alt="" width={48} />
+					<span>Tao in Digital <span class="brand-cn" lang="zh-Hans">易初始数</span></span>
+				</a>
+				<nav aria-label="Main navigation">
+					{links.map(([href, label]) => (
+						<a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>
+					))}
+				</nav>
+			</div>
+		</header>
+		<main>
+			<slot />
+		</main>
+		<footer class="site-footer">
+			<div class="wrap">Copyright © 2026 Tao in Digital - All Rights Reserved.</div>
+		</footer>
+	</body>
+</html>
+
+<style is:global>
+	:root {
+		color-scheme: light;
+		--paper: #f8fcfd;
+		--ink: #123249;
+		--brand-blue: #0059a0;
+		--brand-teal: #20a0a0;
+		--brand-green: #60b040;
+		--accent: var(--brand-blue);
+		--line: #b9d4dc;
+		--section-tint: #edf7f5;
+		font-family: system-ui, sans-serif;
+		color: var(--ink);
+		background: var(--paper);
+	}
+
+	* { box-sizing: border-box; }
+	body { display: flex; flex-direction: column; min-height: 100vh; margin: 0; line-height: 1.65; }
+	a { color: inherit; text-underline-offset: .22em; }
+	a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+	.wrap { width: min(100% - 3rem, 72rem); margin-inline: auto; }
+	.site-header { border-bottom: 1px solid var(--line); }
+	.header-inner, .brand, nav { display: flex; align-items: center; gap: 1rem; }
+	.header-inner { justify-content: space-between; padding-block: 1rem; flex-wrap: wrap; }
+	.brand { font-weight: 700; text-decoration: none; line-height: 1.25; gap: .65rem; }
+	.brand-cn { display: block; font-size: .8rem; font-weight: 500; }
+	.brand-mark {
+		width: 2.5rem;
+		height: auto;
+		mix-blend-mode: multiply;
+	}
+	nav { flex-wrap: wrap; gap: clamp(1rem, 3vw, 2rem); }
+
+	h1, h2 {
+		margin: 0;
+		font-family: Georgia, serif;
+		font-weight: 400;
+		line-height: 1.05;
+	}
+	h1 { font-size: clamp(2.9rem, 6.6vw, 5.6rem); letter-spacing: -.045em; }
+	h2 { font-size: clamp(2.3rem, 5vw, 3.75rem); letter-spacing: -.035em; }
+	.site-footer { border-top: 1px solid var(--line); padding-block: 1.5rem; font-size: .875rem; }
+
+	main { flex: 1; }
+	main > h1 { padding-block: clamp(3rem, 8vw, 7rem); }
+	nav a[aria-current] { color: var(--accent); font-weight: 700; }
+</style>
