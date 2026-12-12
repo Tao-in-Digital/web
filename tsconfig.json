@@ -1,0 +1,7 @@
+{
+  "extends": "./astro/node_modules/astro/tsconfigs/base.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "jsxImportSource": "react"
+  }
+}

@@ -7,33 +7,43 @@ interface Props {
 }
 
 const { title } = Astro.props;
-const links = [
-	['/', 'Home'],
-	['/approach/', 'Our Approach'],
-	['/contact/', 'Get in Touch'],
-];
 const path = Astro.url.pathname.replace(/\/?$/, '/');
+const zh = path.startsWith('/zh/');
+const prefix = zh ? '/zh' : '';
+const english = zh ? path.slice(3) : path;
+const chinese = '/zh' + english;
+const links = [
+	[prefix + '/', zh ? '首页' : 'Home'],
+	[prefix + '/approach/', zh ? '我们的方法' : 'Our Approach'],
+	[prefix + '/contact/', zh ? '联系我们' : 'Get in Touch'],
+];
+const brand = zh ? '易初始数' : 'Tao in Digital';
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={zh ? 'zh-Hans' : 'en'}>
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="description" content="Tao in Digital helps people reconnect with their cultural roots and use traditions for body and mind to live healthier, happier lives." />
-		<title>{title ? `${title} | Tao in Digital` : "Tao in Digital | 易初始数"}</title>
+		<meta name="description" content={zh ? '易初始数借助数字技术，让传统身心修习融入现代生活，帮助人们重拾文化根源，活得更健康、更快乐。' : 'Tao in Digital helps people reconnect with their cultural roots and use traditions for body and mind to live healthier, happier lives.'} />
+		<link rel="alternate" hreflang="en" href={english} />
+		<link rel="alternate" hreflang="zh-Hans" href={chinese} />
+		<title>{title ? `${title} | ${brand}` : zh ? '易初始数 | Tao in Digital' : 'Tao in Digital | 易初始数'}</title>
 	</head>
 	<body>
 		<header class="site-header">
 			<div class="wrap header-inner">
-				<a class="brand" href="/">
+				<a class="brand" href={prefix + '/'}>
 					<Image class="brand-mark" src={brandMark} alt="" width={48} />
 					<span>Tao in Digital <span class="brand-cn" lang="zh-Hans">易初始数</span></span>
 				</a>
-				<nav aria-label="Main navigation">
+				<nav aria-label={zh ? '主导航' : 'Main navigation'}>
 					{links.map(([href, label]) => (
 						<a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>
 					))}
+					<a class="language" href={zh ? english : chinese} lang={zh ? 'en' : 'zh-Hans'} hreflang={zh ? 'en' : 'zh-Hans'}>
+						{zh ? 'English' : '简体中文'}
+					</a>
 				</nav>
 			</div>
 		</header>
@@ -41,7 +51,7 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
 			<slot />
 		</main>
 		<footer class="site-footer">
-			<div class="wrap">Copyright © 2026 Tao in Digital - All Rights Reserved.</div>
+			<div class="wrap">{zh ? '© 2026 易初始数 版权所有' : 'Copyright © 2026 Tao in Digital - All Rights Reserved.'}</div>
 		</footer>
 	</body>
 </html>
@@ -92,4 +102,10 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
 	main { flex: 1; }
 	main > h1 { padding-block: clamp(3rem, 8vw, 7rem); }
 	nav a[aria-current] { color: var(--accent); font-weight: 700; }
+	.language { color: var(--accent); border-left: 1px solid var(--line); padding-left: 1rem; }
+	html:lang(zh) :is(h1, h2, h3) { line-height: 1.3; letter-spacing: normal; text-wrap: balance; }
+	@media (max-width: 32rem) {
+		nav { font-size: .875rem; gap: .75rem; }
+		.language { padding-left: .75rem; }
+	}
 </style>
