@@ -6,6 +6,12 @@ npm create astro@latest -- --template minimal
 
 > 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
 
+## Production
+
+Vercel builds [www.taoin.digital](https://www.taoin.digital/) from the `main`
+branch with `astro/` as the project root. To check a release, match the commit
+on GitHub with the production deployment in Vercel.
+
 ## 🚀 Project Structure
 
 Inside of your Astro project, you'll see the following folders and files:
