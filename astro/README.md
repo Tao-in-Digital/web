@@ -1,4 +1,4 @@
-# Astro Starter Kit: Minimal
+# Tao in Digital
 
 ```sh
 npm create astro@latest -- --template minimal
