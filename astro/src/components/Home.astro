@@ -1,178 +1,115 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Countdown from '../components/Countdown.jsx';
+import Landscape from './Landscape.astro';
+import Card from './Card.astro';
+import CardFilter from './CardFilter.jsx';
+import Countdown from './Countdown.jsx';
 import practice from '../assets/practice.svg';
 import teaching from '../assets/teaching.svg';
-import Card from '../components/Card.astro';
-import CardFilter from '../components/CardFilter.jsx';
-import { Image } from 'astro:assets';
-import brandMark from '../assets/tao-in-digital-mark.webp';
+import { Content as English } from '../content-copy/mission.md';
+import { Content as Chinese } from '../content-copy/mission-zh.md';
 
-const { zh = false } = Astro.props;
-const email = 'info@taoin.digital';
-const subscribeLink = `mailto:${email}?subject=${encodeURIComponent(zh ? '订阅易初始数动态' : 'Subscribe to Tao in Digital')}&body=${encodeURIComponent(zh ? '您好，请为我订阅易初始数的邮件动态。' : 'Please subscribe me to Tao in Digital updates.')}`;
+import { Content as BackgroundEn } from '../content-copy/background.md';
+import { Content as BackgroundZh } from '../content-copy/background-zh.md';
+import { Content as VisionEn } from '../content-copy/vision.md';
+import { Content as VisionZh } from '../content-copy/vision-zh.md';
 
-const approach = zh ? [
-	['让传统知识触手可及', '通过数字模型、内容和工具，让不同语言、年龄和文化背景的人都能轻松学习、乐于分享。'],
-	['让修习成为日常', '鼓励个人持续修习，也支持志同道合的人组建社群，彼此陪伴。'],
-	['连接师生与社群', '让学生找到老师，让求学者有机会向名家请教，也让个人与相关机构建立联系。'],
-	['开辟学习空间', '在线上和线下创造共同学习、交流与练习的空间。'],
-	['培养专业人才', '为专业人士和修习者提供培训，帮助他们深化理解、提升技能。'],
+interface Props { zh?:boolean; page?:'home'|'approach'|'contact' }
+const {zh=false,page='home'}=Astro.props;
+const home=page==='home';
+const t=(en:string,cn:string)=>zh?cn:en;
+const Mission=zh?Chinese:English;
+const Background=zh?BackgroundZh:BackgroundEn;
+const Vision=zh?VisionZh:VisionEn;
+const Heading=home?'h2':'h1';
+const steps = zh ? [
+	'让不同语言、世代和文化背景的人都能轻松获取传统知识，并乐于分享。',
+	'鼓励个人持续修习，并提供激励措施，支持志同道合的人组建社群。',
+	'让学生找到老师，让求学者有机会向名家请教，也让个人与相关机构建立联系。',
+	'在线上和线下创造共同学习、交流与练习的空间。',
+	'为专业人士和修习者提供培训。',
 ] : [
-	['Make knowledge accessible', 'Create digital models, content, and tools that make traditional knowledge easy to explore and enjoyable to share across languages, generations, and cultures.'],
-	['Support practice and community', 'Encourage self-cultivation and help people build communities around shared practices.'],
-	['Connect learners and teachers', 'Bring students and teachers, learners and masters, and individuals and organizations together.'],
-	['Make space for learning', 'Create online and physical spaces for people to learn, share, and practice together.'],
-	['Train practitioners', 'Help professionals and practitioners develop their knowledge and skills.'],
+	'Make traditional knowledge easy to access and enjoyable to share across languages, generations, and cultures.',
+	'Encourage self-cultivation and give people incentives to build communities.',
+	'Connect students with teachers, learners with masters, and individuals with organizations.',
+	'Create online and physical spaces where people can learn, share, and practice together.',
+	'Train professionals and practitioners.',
 ];
-const cardTags = [
-	{ value: 'individuals', label: zh ? '个人' : 'For individuals' },
-	{ value: 'practitioners', label: zh ? '教师与修习者' : 'For teachers & practitioners' },
+const cards=[
+	{tag:'practice',label:t('Practice','修习'),image:practice,alt:t('Layers of green hills in sunlight','阳光下的层层青山'),
+	title:t('A daily practice','日常修习'),description:t('Use digital guides to explore traditional practices for body and mind at your own pace.','跟随数字指南，按自己的节奏探索传统身心修习。')},
+	{tag:'learning',label:t('Learning','学习'),image:teaching,alt:t('An open book against a mountain landscape','群山前展开的书本'),
+	title:t('Learning together','共同学习'),description:t('Connect with teachers and fellow learners to share knowledge across cultures and generations.','与老师和同伴建立联系，跨越文化与代际分享知识。')}
 ];
+const email='info@taoin.digital';
+const request=new URLSearchParams({subject:t('Subscribe to Tao in Digital','订阅易初始数动态'),body:t('Please subscribe me to Tao in Digital email updates.','请为我订阅易初始数的邮件动态。')});
 ---
-
-<Layout>
-	<section class="hero wrap" aria-labelledby="mission">
-		<div>
-			<p class="label">{zh ? '助力个人成长' : 'Empower individuals'}</p>
-			<h1 id="mission">{zh ? '扎根传统，融入现代生活' : 'Rooted in tradition, equipped for modern life'}</h1>
-			<p>{zh ? '易初始数（Tao in Digital）帮助人们在快节奏的生活中重拾文化根源，通过代代相传的身心修习，活得更健康、更快乐。' : 'Tao in Digital (TiD) empowers people to live healthier, happier lives in a fast-paced world by helping them reconnect with their cultural roots and practice time-tested traditions for body and mind.'}</p>
-			<p>{zh ? '我们用数字技术连接传统与当下，让古老的智慧走进日常生活。' : 'We use digital tools to connect progress with heritage and make these traditions easier to bring into everyday life.'}</p>
-			<div class="hero-links">
-				<a class="button" href="#approach">{zh ? '了解我们的方法' : 'Explore our approach'}</a>
-				<a href="#contact">{zh ? '联系我们' : 'Get in touch'}</a>
+<Layout zh={zh} page={page}>
+	{home && <>
+		<section class="hero">
+			<div class="wrap split">
+				<div>
+					<div class="eyebrow">{t('Tao in Digital','易初始数')}</div>
+					<h1>{t('Technology serves humanity.','科技服务于人。')} <em>{t('Wisdom guides technology.','智慧指引科技。')}</em></h1>
+					<p>{t('We bring digital technology and traditional practices for body and mind together, making inner cultivation part of everyday life.','我们将数字技术与传统身心修习相结合，让内在修养融入日常生活。')}</p>
+					<div class="actions">
+						<a class="btn" href="#mission">{t('Our mission','我们的使命')} <span aria-hidden="true">↓</span></a>
+						<a class="textlink" href="#contact">{t('Get in touch','联系我们')} ↗</a>
+					</div>
+				</div>
+				<Landscape/>
 			</div>
-		</div>
-		<div class="hero-art" aria-hidden="true">
-			<Image class="hero-mark" src={brandMark} alt="" width={340} loading="eager" />
-		</div>
-	</section>
-	<section class="approach" id="approach" aria-labelledby="approach-title">
-		<div class="wrap approach-inner">
-			<h2 id="approach-title">{zh ? '我们的方法' : 'Our approach'}</h2>
-			<ul>
-				{approach.map(([title, description]) => (
-					<li>
-						<h3>{title}</h3>
-						<p>{description}</p>
-					</li>
-				))}
-			</ul>
-		</div>
-	</section>
-	<section class="work wrap" aria-labelledby="work-title">
-		<h2 id="work-title">{zh ? '把传统融入日常' : 'Tradition, made practical'}</h2>
-		<CardFilter zh={zh} client:load tags={cardTags} targetId="work-cards" />
-		<div class="work-cards" id="work-cards">
-			<Card
-				title={zh ? '日常修习' : 'For everyday life'}
-				description={zh ? '借助数字工具和学习资源，把传统的身心修习融入每一天。' : 'Explore digital tools and resources that bring time-tested practices for body and mind into daily life.'}
-				image={practice}
-				alt=""
-				tags={['individuals']}
-			/>
-			<Card
-				title={zh ? '教学与传承' : 'For teachers and practitioners'}
-				description={zh ? '与学习者和社群建立联系，跨越文化分享知识，在教学中精进。' : 'Connect with learners and communities, share knowledge across cultures, and grow your practice.'}
-				image={teaching}
-				alt=""
-				tags={['practitioners']}
-			/>
-		</div>
-	</section>
-	<section class="reflection" aria-labelledby="reflection-title">
-		<div class="wrap reflection-inner">
-			<div>
-				<p class="label">{zh ? '距新年还有' : 'Until the new year'}</p>
-				<h2 id="reflection-title">{zh ? '留一点时间，回望这一年' : 'A moment to reflect'}</h2>
-				<p>{zh ? '新的一年，你想把哪项日常练习坚持下去？' : 'What daily practice would you like to carry into the new year?'}</p>
-			</div>
-			<Countdown client:load zh={zh} label={zh ? '新年' : 'New Year'} />
-		</div>
-	</section>
-	<div class="wrap connection">
-		<section id="contact" aria-labelledby="contact-title">
-			<h2 id="contact-title">{zh ? '联系我们' : 'Get in touch'}</h2>
-			<address>
-				<a href={`mailto:${email}`}>{email}</a><br />
-				125 Commerce Valley Dr W Suite 802<br />
-				Markham, ON L3T 7W4, Canada
-			</address>
 		</section>
-		<section id="subscribe" aria-labelledby="subscribe-title">
-			<h2 id="subscribe-title">{zh ? '订阅' : 'Subscribe'}</h2>
-			<p>{zh ? '通过电子邮件获取易初始数的最新动态。' : 'Request updates from Tao in Digital by email.'}</p>
-			<a class="button" href={subscribeLink}>{zh ? '发送订阅邮件' : 'Request updates by email'}</a>
+		<section class="wrap block columns" id="mission">
+			<div><div class="eyebrow">{t('What we do','我们在做什么')}</div><h2>{t('Our mission','我们的使命')}</h2></div>
+			<div class="prose"><Mission/></div>
+		</section>
+		<section id="vision" class="night vision">
+			<div class="wrap">
+				<h2 class="eyebrow">{t('Our vision','我们的愿景')}</h2>
+				<Vision/>
+			</div>
+		</section>
+		<section class="wrap block columns" id="background">
+			<div><div class="eyebrow">{t('Background','背景')}</div><h2>{t('Why it matters','为何重要')}</h2></div>
+			<div class="context"><Background/></div>
+		</section>
+	</>}
+	{page!=='contact' && <>
+		<section class="tint" id="approach">
+			<div class="wrap block columns">
+				<div>
+					<div class="eyebrow">{t('How we work','我们的工作')}</div>
+					<Heading>{t('Our approach','我们的方法')}</Heading>
+					<p>{t('We create digital models, content, and tools to support five goals.','我们开发数字模型、内容和工具，致力于实现五个目标。')}</p>
+				</div>
+				<ol>{steps.map(step=><li>{step}</li>)}</ol>
+			</div>
+		</section>
+		<section class="wrap block">
+			<h2>{t('Tradition in daily life','生活中的传统')}</h2>
+			<CardFilter client:load zh={zh} tags={cards.map(c=>[c.tag,c.label])} targetId="topics"/>
+			<div class="split" id="topics">{cards.map(card=><Card {...card}/>)}</div>
+		</section>
+	</>}
+	{home && <section class="night">
+		<div class="wrap split">
+			<div><div class="eyebrow">{t('Until the new year','新年倒计时')}</div>
+			<h2>{t('Time to reflect','静心回顾')}</h2>
+			<p>{t('Which practice will you carry into the year ahead?','新的一年，你想继续坚持哪项修习？')}</p></div>
+			<Countdown client:visible zh={zh}/>
+		</div>
+	</section>}
+	<div class="wrap block split contact">
+		<section id="contact">
+			{page==='contact'?<h1>{t('Get in touch','联系我们')}</h1>:<h2>{t('Get in touch','联系我们')}</h2>}
+			<p>{t('Have a question or an idea for working together?','有疑问或合作想法？欢迎来信。')}</p>
+			<a class="textlink" href={'mailto:'+email}>{email} ↗</a>
+		</section>
+		<section id="subscribe">
+			<h2>{t('Subscribe','订阅')}</h2>
+			<p>{t('Send us an email to request updates from Tao in Digital.','发送订阅邮件，获取易初始数的最新动态。')}</p>
+			<a class="btn" href={'mailto:'+email+'?'+request.toString().replaceAll('+','%20')}>{t('Subscribe by email','通过邮件订阅')} ↗</a>
 		</section>
 	</div>
 </Layout>
-
-<style>
-	.hero {
-		display: grid;
-		grid-template-columns: 1.25fr 1fr;
-		align-items: center;
-		gap: clamp(2rem, 6vw, 5rem);
-		padding-block: clamp(3.5rem, 9vw, 8rem);
-	}
-	.label {
-		margin: 0 0 .75rem;
-		color: var(--accent);
-		font-size: .8rem;
-		font-weight: 750;
-		letter-spacing: .12em;
-		text-transform: uppercase;
-	}
-	p { margin-block: 1rem; }
-	.hero p:not(.label) { max-width: 55ch; }
-	.hero-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1rem; }
-	.button {
-		display: inline-block;
-		margin-top: .5rem;
-		padding: .65rem 1rem;
-		background: var(--accent);
-		color: var(--paper);
-		font-weight: 650;
-		text-decoration: none;
-	}
-	.button { border-radius: 2rem; }
-	.button:hover { text-decoration: underline; }
-	.hero-art {
-		display: grid;
-		place-items: center;
-		aspect-ratio: 1; border-radius: 50% 50% 1rem 1rem;
-		background:
-			repeating-radial-gradient(circle, #ffffff85 0 1px, transparent 1px 19px),
-			linear-gradient(
-				135deg,
-				color-mix(in srgb, var(--brand-green) 16%, white),
-				color-mix(in srgb, var(--brand-teal) 13%, white),
-				color-mix(in srgb, var(--brand-blue) 15%, white)
-			);
-	}
-	.hero-mark {
-		width: min(56%, 16rem);
-		height: auto;
-		mix-blend-mode: multiply;
-	}
-
-	.approach { background: var(--section-tint); padding-block: clamp(3rem, 7vw, 6rem); }
-	.approach-inner, .connection { display: grid; grid-template-columns: 1fr 1.5fr; gap: 2rem; }
-	.approach ul { list-style: none; margin: 0; padding: 0; }
-	.approach li { border-top: 1px solid var(--line); padding-block: 1rem; }
-	.approach h3 { margin: 0; font-size: 1.125rem; }
-	.approach p { margin: .25rem 0 0; }
-	.work { padding-block: clamp(3rem, 7vw, 6rem); }
-	.work h2 { max-width: 14ch; }
-	.work-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 2rem; }
-	.reflection { background: var(--section-tint); padding-block: 3rem; }
-	.reflection-inner { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 2rem; }
-	.connection { grid-template-columns: 1fr 1fr; padding-block: clamp(3rem, 7vw, 6rem); }
-	.connection section { border-bottom: 0; border-top: 1px solid var(--line); padding-top: 1.5rem; }
-	address { margin-top: 1rem; font-style: normal; }
-	@media (max-width: 44rem) {
-		.hero, .reflection-inner, .approach-inner, .work-cards, .connection { grid-template-columns: 1fr; }
-		.hero-art { aspect-ratio: 3 / 2; }
-		.hero-mark { width: min(46%, 12rem); }
-	}
-</style>

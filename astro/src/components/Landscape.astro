@@ -1,0 +1,43 @@
+---
+const ripples = Array.from({length: 48}, (_,i) => ({
+	x: 313 + Math.sin(i*87)*((i%5)*13+16), y: 369+i*3.5, width: 6+14*Math.cos(i)**2
+}));
+---
+<svg viewBox="0 0 600 600" fill="none" aria-hidden="true">
+	<defs>
+		<clipPath id="window"><circle cx="300" cy="300" r="239"/></clipPath>
+		<linearGradient id="sky" x2="0" y2="1">
+			<stop stop-color="#9edfdc"/><stop offset=".55" stop-color="#fff8da"/>
+		</linearGradient>
+		<linearGradient id="lake" x2=".15" y2="1">
+			<stop stop-color="#deefcc"/><stop offset=".45" stop-color="#70ccc1"/><stop offset="1" stop-color="#1287a2"/>
+		</linearGradient>
+		<linearGradient id="rock" x2=".25" y2="1">
+			<stop stop-color="#06688d"/><stop offset="1" stop-color="#063652"/>
+		</linearGradient>
+		<path id="tree" fill="#073f59" d="M0 0l-2-29-21 4 14-11-12 2 15-13-11 3 12-14-9 3 10-12-6 1 7-13-4 1 7-24 6 24-3-1 8 14-7-3 10 14-9-4 13 15-11-4 14 14-11-3 15 12-23-4L2 0Z"/>
+	</defs>
+	<circle cx="300" cy="300" r="277" stroke="#a1ccc9" stroke-dasharray="1 7" stroke-width="2"/>
+	<circle cx="300" cy="300" r="256" stroke="#a1ccc9"/>
+	<g clip-path="url(#window)">
+		<path fill="url(#sky)" d="M0 0h600v600H0z"/>
+		<circle cx="327" cy="211" r="67" fill="#ffb56b"/>
+		{[84,98,112].map(r=><circle cx="327" cy="211" r={r} stroke="white" opacity=".55"/>)}
+		<path fill="#fffde9" opacity=".7" d="M191 206q80-10 111-3l92 5H186Zm152-43q68-9 99-3l89 5H330Z"/>
+		<path fill="#95cec1" d="M0 250L78 184l84 97 81-58 37 30 18-10 47 22 80-78 21 11 52-47 102 94v130H0Z"/>
+		<path fill="#50ada9" d="M0 177Q80 164 157 245T309 307Q366 295 419 246T600 160V390H0Z"/>
+		<path fill="#268da0" d="M600 144Q499 189 465 256T301 354L600 372Z"/>
+		<path fill="#106989" d="M0 156Q83 209 122 266T305 362L0 395Z"/>
+		<path fill="url(#lake)" d="M0 358h600v220H0z"/>
+		{ripples.map(({x,y,width})=><path d={`M${x} ${y}h${width}`} stroke="#fff8d6" stroke-width="2" opacity=".8"/>)}
+		<path fill="#0a5e78" d="M600 222Q485 231 441 307T320 366L600 382Z"/>
+		<path fill="#084962" d="M0 255Q97 250 152 334T262 391L0 399Z"/>
+		<path fill="url(#rock)" d="M600 320Q486 356 460 395T356 448L600 459ZM0 351Q113 396 183 457T369 536V600H0Z"/>
+		{[ [100,420,1.55],[136,439,1.28],[167,466,.9],[198,491,.7],[218,507,.45],[462,420,.68],[497,408,1.1],[528,409,1.35] ].map(([x,y,s])=><use href="#tree" transform={`translate(${x} ${y}) scale(${s})`}/>)}
+		<path stroke="#11516b" stroke-width="3" stroke-linecap="round" d="M157 167q12-2 19 6 5-12 17-13m7-20q9 0 14 5 4-8 12-9m-23 49q7-1 12 4 3-7 10-8"/>
+	</g>
+	<path stroke="#309f99" d="M48 255a256 256 0 0 1 162-195m342 284a256 256 0 0 1-167 197"/>
+	<circle cx="48" cy="255" r="6" fill="#169896"/><circle cx="385" cy="541" r="7" fill="#06698e"/>
+	{[[485,108,20],[512,134,12],[520,93,8],[548,123,6],[87,467,14],[61,450,9],[66,485,6]].map(([x,y,w],i)=><rect x={x} y={y} width={w} height={w} rx="2" fill={['#15999e','#64b34b','#086e9a'][i%3]}/>)}
+</svg>
+<style>svg {display:block;width:100%;height:auto}</style>
