@@ -12,6 +12,10 @@ Vercel builds [www.taoin.digital](https://www.taoin.digital/) from the `main`
 branch with `astro/` as the project root. To check a release, match the commit
 on GitHub with the production deployment in Vercel.
 
+For automatic deployments, keep `Tao-in-Digital/web` in the Vercel GitHub
+App’s repository access list. If a push is missing from the deployment list,
+check the [GitHub App permissions](https://vercel.com/docs/git/vercel-for-github#grant-the-vercel-github-app-access-to-the-repository).
+
 ## 🚀 Project Structure
 
 Inside of your Astro project, you'll see the following folders and files:
